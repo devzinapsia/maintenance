@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="equipment_state_operational" model="maintenance.equipment.state">
+        <field name="name">Operational</field>
+        <field name="sequence">10</field>
+        <field name="is_available" eval="True"/>
+        <field name="color">10</field>
+    </record>
+    <record id="equipment_state_under_maintenance" model="maintenance.equipment.state">
+        <field name="name">Under maintenance</field>
+        <field name="sequence">20</field>
+        <field name="is_available" eval="False"/>
+        <field name="color">2</field>
+    </record>
+    <record id="equipment_state_out_of_service" model="maintenance.equipment.state">
+        <field name="name">Out of service</field>
+        <field name="sequence">30</field>
+        <field name="is_available" eval="False"/>
+        <field name="color">1</field>
+    </record>
+</odoo>

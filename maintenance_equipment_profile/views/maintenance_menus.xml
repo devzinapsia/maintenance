@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_maintenance_equipment_location"
+        name="Locations"
+        parent="maintenance.menu_maintenance_configuration"
+        action="maintenance_equipment_location_action"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_maintenance_equipment_criticality"
+        name="Criticality levels"
+        parent="maintenance.menu_maintenance_configuration"
+        action="maintenance_equipment_criticality_action"
+        sequence="11"/>
+
+    <menuitem
+        id="menu_maintenance_equipment_state"
+        name="Operational states"
+        parent="maintenance.menu_maintenance_configuration"
+        action="maintenance_equipment_state_action"
+        sequence="12"/>
+</odoo>

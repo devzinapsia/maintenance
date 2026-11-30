@@ -1,0 +1,426 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* maintenance_equipment_profile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 15:42+0000\n"
+"PO-Revision-Date: 2026-11-30 15:42+0000\n"
+"Last-Translator: Zinapsia\n"
+"Language-Team: \n"
+"Language: es_AR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__active
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__active
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.constraint,message:maintenance_equipment_profile.constraint_maintenance_equipment_equipment_code_company_uniq
+msgid ""
+"Another equipment of the same company already uses this equipment code."
+msgstr "Otro equipo de la misma compañía ya usa este código de equipo."
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_criticality_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_form
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_search
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_state_view_search
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__asset_tag
+msgid "Asset tag"
+msgstr "Nº patrimonial"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__is_available
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_state_view_search
+msgid "Available for use"
+msgstr "Disponible para uso"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__brand
+msgid "Brand"
+msgstr "Marca"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_profile.maintenance_equipment_location_action
+msgid ""
+"Build a free-form tree of physical locations (for example\n"
+"                Site &gt; Area) and mark the levels that are sites."
+msgstr ""
+"Arme un árbol libre de ubicaciones físicas (por ejemplo\n"
+"                Sede &gt; Sector) y marque los niveles que son sedes."
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_category_copy_properties_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: maintenance_equipment_profile
+#. odoo-python
+#: code:addons/maintenance_equipment_profile/wizard/maintenance_category_copy_properties.py:0
+msgid "Choose a category different from the target one."
+msgstr "Elija una categoría distinta de la de destino."
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,help:maintenance_equipment_profile.field_maintenance_equipment__site_id
+#: model:ir.model.fields,help:maintenance_equipment_profile.field_maintenance_equipment_location__site_id
+msgid "Closest location in the hierarchy (itself included) marked as a site."
+msgstr "Ubicación más cercana en la jerarquía (incluida ella misma) marcada como sede."
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__color
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__color
+msgid "Color"
+msgstr "Color"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_category_copy_properties_view_form
+msgid "Copy attributes"
+msgstr "Copiar atributos"
+
+#. module: maintenance_equipment_profile
+#: model:ir.actions.act_window,name:maintenance_equipment_profile.maintenance_category_copy_properties_action
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_category_copy_properties_view_form
+msgid "Copy attributes from another category"
+msgstr "Copiar atributos de otra categoría"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model,name:maintenance_equipment_profile.model_maintenance_category_copy_properties
+msgid "Copy equipment properties from another category"
+msgstr "Copiar propiedades de equipos de otra categoría"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__source_category_id
+msgid "Copy from category"
+msgstr "Copiar de la categoría"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_profile.maintenance_equipment_criticality_action
+msgid "Create a criticality level"
+msgstr "Cree un nivel de criticidad"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_profile.maintenance_equipment_location_action
+msgid "Create a location"
+msgstr "Cree una ubicación"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.actions.act_window,help:maintenance_equipment_profile.maintenance_equipment_state_action
+msgid "Create an operational state"
+msgstr "Cree un estado operativo"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__create_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__create_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__create_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__create_date
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__create_date
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__create_date
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__criticality_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.hr_equipment_view_search_inherit_profile
+msgid "Criticality"
+msgstr "Criticidad"
+
+#. module: maintenance_equipment_profile
+#: model:ir.actions.act_window,name:maintenance_equipment_profile.maintenance_equipment_criticality_action
+#: model:ir.ui.menu,name:maintenance_equipment_profile.menu_maintenance_equipment_criticality
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_criticality_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_criticality_view_search
+msgid "Criticality levels"
+msgstr "Niveles de criticidad"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__equipment_code
+msgid "Equipment code"
+msgstr "Código de equipo"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,help:maintenance_equipment_profile.field_maintenance_equipment_state__is_available
+msgid "Equipment in this state is available for use."
+msgstr "Los equipos en este estado están disponibles para uso."
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,help:maintenance_equipment_profile.field_maintenance_equipment__location_detail
+msgid "Exact place inside the location (unit, room, desk...)."
+msgstr "Lugar exacto dentro de la ubicación (unidad, sala, puesto...)."
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__fixed_asset_code
+msgid "Fixed asset code"
+msgstr "Código de activo fijo"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__complete_name
+msgid "Full location name"
+msgstr "Nombre completo de la ubicación"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__id
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__id
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__id
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__id
+msgid "ID"
+msgstr "ID"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__internal_responsible_id
+msgid "Internal responsible"
+msgstr "Responsable interno"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__is_site
+msgid "Is a site"
+msgstr "Es una sede"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__write_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__write_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__write_uid
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__write_date
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__write_date
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__write_date
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_form
+msgid "Location"
+msgstr "Ubicación"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__location_detail
+msgid "Location detail"
+msgstr "Detalle de ubicación"
+
+#. module: maintenance_equipment_profile
+#: model:ir.actions.act_window,name:maintenance_equipment_profile.maintenance_equipment_location_action
+#: model:ir.ui.menu,name:maintenance_equipment_profile.menu_maintenance_equipment_location
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_search
+msgid "Locations"
+msgstr "Ubicaciones"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model,name:maintenance_equipment_profile.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "Equipo de mantenimiento"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model,name:maintenance_equipment_profile.model_maintenance_equipment_criticality
+msgid "Maintenance Equipment Criticality"
+msgstr "Criticidad de equipo de mantenimiento"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model,name:maintenance_equipment_profile.model_maintenance_equipment_location
+msgid "Maintenance Equipment Location"
+msgstr "Ubicación de equipo de mantenimiento"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model,name:maintenance_equipment_profile.model_maintenance_equipment_state
+msgid "Maintenance Equipment Operational State"
+msgstr "Estado operativo de equipo de mantenimiento"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__manual_url
+msgid "Manual / datasheet"
+msgstr "Manual / ficha técnica"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,help:maintenance_equipment_profile.field_maintenance_equipment_location__is_site
+msgid ""
+"Mark this location as a site. Equipment located here or in any of its sub-"
+"locations gets this location as its site."
+msgstr "Marque esta ubicación como sede. Los equipos ubicados aquí o en cualquiera de sus sububicaciones toman esta ubicación como sede."
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__name
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__name
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.hr_equipment_view_search_inherit_profile
+msgid "Not available"
+msgstr "No disponible"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_form
+msgid "Notes..."
+msgstr "Notas..."
+
+#. module: maintenance_equipment_profile
+#: model:maintenance.equipment.state,name:maintenance_equipment_profile.equipment_state_operational
+msgid "Operational"
+msgstr "Operativo"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__operational_state_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.hr_equipment_view_search_inherit_profile
+msgid "Operational state"
+msgstr "Estado operativo"
+
+#. module: maintenance_equipment_profile
+#: model:ir.actions.act_window,name:maintenance_equipment_profile.maintenance_equipment_state_action
+#: model:ir.ui.menu,name:maintenance_equipment_profile.menu_maintenance_equipment_state
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_state_view_list
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_state_view_search
+msgid "Operational states"
+msgstr "Estados operativos"
+
+#. module: maintenance_equipment_profile
+#: model:maintenance.equipment.state,name:maintenance_equipment_profile.equipment_state_out_of_service
+msgid "Out of service"
+msgstr "Fuera de servicio"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__parent_path
+msgid "Parent Path"
+msgstr "Ruta padre"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__parent_id
+msgid "Parent location"
+msgstr "Ubicación padre"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__physical_location_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.hr_equipment_view_search_inherit_profile
+msgid "Physical location"
+msgstr "Ubicación física"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__purchase_year
+msgid "Purchase year"
+msgstr "Año de compra"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__requires_approval
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_criticality_view_search
+msgid "Requires approval"
+msgstr "Requiere aprobación"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_criticality__sequence
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_state__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__site_id
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__site_id
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.hr_equipment_view_search_inherit_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_search
+msgid "Site"
+msgstr "Sede"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_search
+msgid "Sites"
+msgstr "Sedes"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment_location__child_ids
+msgid "Sub-locations"
+msgstr "Sububicaciones"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_category_copy_properties__target_category_id
+msgid "Target category"
+msgstr "Categoría de destino"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.hr_equipment_view_form_inherit_profile
+msgid "Technical data"
+msgstr "Datos técnicos"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__service_partner_id
+msgid "Technical service"
+msgstr "Servicio técnico"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,field_description:maintenance_equipment_profile.field_maintenance_equipment__service_contact
+msgid "Technical service contact"
+msgstr "Contacto del servicio técnico"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_category_copy_properties_view_form
+msgid ""
+"The equipment properties of the chosen category are added to\n"
+"                    this one. Properties that already exist here are kept unchanged."
+msgstr "Las propiedades de equipos de la categoría elegida se agregan a esta. Las propiedades que ya existen aquí no se modifican."
+
+#. module: maintenance_equipment_profile
+#: model:maintenance.equipment.state,name:maintenance_equipment_profile.equipment_state_under_maintenance
+msgid "Under maintenance"
+msgstr "En mantenimiento"
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_form
+msgid "Visible to all"
+msgstr "Visible para todos"
+
+#. module: maintenance_equipment_profile
+#: model:ir.model.fields,help:maintenance_equipment_profile.field_maintenance_equipment_criticality__requires_approval
+msgid "Work on equipment with this criticality level requires approval."
+msgstr "Los trabajos sobre equipos con este nivel de criticidad requieren aprobación."
+
+#. module: maintenance_equipment_profile
+#. odoo-python
+#: code:addons/maintenance_equipment_profile/models/maintenance_equipment_location.py:0
+msgid "You cannot create recursive locations."
+msgstr "No puede crear ubicaciones recursivas."
+
+#. module: maintenance_equipment_profile
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_profile.maintenance_equipment_location_view_form
+msgid "e.g. Main site"
+msgstr "p. ej. Sede central"

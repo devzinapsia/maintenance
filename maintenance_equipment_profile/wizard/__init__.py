@@ -1,0 +1,1 @@
+from . import maintenance_category_copy_properties

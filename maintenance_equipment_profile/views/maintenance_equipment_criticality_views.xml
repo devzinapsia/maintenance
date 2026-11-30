@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_equipment_criticality_view_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.criticality.list</field>
+        <field name="model">maintenance.equipment.criticality</field>
+        <field name="arch" type="xml">
+            <list string="Criticality levels" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="requires_approval"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_criticality_view_search" model="ir.ui.view">
+        <field name="name">maintenance.equipment.criticality.search</field>
+        <field name="model">maintenance.equipment.criticality</field>
+        <field name="arch" type="xml">
+            <search string="Criticality levels">
+                <field name="name"/>
+                <filter string="Requires approval" name="requires_approval" domain="[('requires_approval', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_criticality_action" model="ir.actions.act_window">
+        <field name="name">Criticality levels</field>
+        <field name="res_model">maintenance.equipment.criticality</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a criticality level
+            </p>
+        </field>
+    </record>
+</odoo>

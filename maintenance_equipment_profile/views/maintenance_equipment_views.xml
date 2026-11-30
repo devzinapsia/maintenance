@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_equipment_view_form_inherit_profile" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit.profile</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='service_info_group']" position="after">
+                <group name="identification_group">
+                    <group name="identification_left">
+                        <field name="equipment_code"/>
+                        <field name="physical_location_id"/>
+                        <field name="site_id" invisible="not site_id"/>
+                        <field name="location_detail"/>
+                        <field name="brand"/>
+                    </group>
+                    <group name="identification_right">
+                        <field name="asset_tag"/>
+                        <field name="fixed_asset_code"/>
+                        <field name="criticality_id" options="{'no_create': True}"/>
+                        <field name="operational_state_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='product_information']" position="after">
+                <page string="Technical data" name="technical_data">
+                    <group>
+                        <group name="technical_data_left">
+                            <field name="purchase_year" options="{'enable_formatting': false}"/>
+                            <field name="manual_url" widget="url"/>
+                            <field name="internal_responsible_id"/>
+                        </group>
+                        <group name="technical_data_right">
+                            <field name="service_partner_id"/>
+                            <field name="service_contact"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_tree_inherit_profile" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.inherit.profile</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="equipment_code"/>
+            </xpath>
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="brand" optional="hide"/>
+                <field name="physical_location_id"/>
+                <field name="site_id" optional="hide"/>
+                <field name="criticality_id" optional="hide"/>
+                <field name="operational_state_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_search_inherit_profile" model="ir.ui.view">
+        <field name="name">maintenance.equipment.search.inherit.profile</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="before">
+                <field name="equipment_code"/>
+                <field name="brand"/>
+                <field name="asset_tag"/>
+                <field name="physical_location_id" operator="child_of"/>
+                <field name="criticality_id"/>
+                <field name="operational_state_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='under_maintenance']" position="after">
+                <filter string="Not available" name="not_available"
+                    domain="[('operational_state_id', '!=', False), ('operational_state_id.is_available', '=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_equipment_properties']" position="before">
+                <filter string="Site" name="group_by_site" context="{'group_by': 'site_id'}"/>
+                <filter string="Physical location" name="group_by_location" context="{'group_by': 'physical_location_id'}"/>
+                <filter string="Criticality" name="group_by_criticality" context="{'group_by': 'criticality_id'}"/>
+                <filter string="Operational state" name="group_by_operational_state" context="{'group_by': 'operational_state_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
