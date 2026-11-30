@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_equipment_view_form_inherit_energy" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.inherit.energy</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='maintenance']" position="before">
+                <page string="Energy" name="energy">
+                    <group>
+                        <group name="energy_left">
+                            <field name="rated_power_kw"/>
+                            <field name="daily_usage_hours"/>
+                        </group>
+                        <group name="energy_right">
+                            <field name="monthly_kwh"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_view_tree_inherit_energy" model="ir.ui.view">
+        <field name="name">maintenance.equipment.list.inherit.energy</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='activity_exception_decoration']" position="before">
+                <field name="rated_power_kw" optional="hide"/>
+                <field name="monthly_kwh" optional="hide" sum="Total"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

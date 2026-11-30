@@ -7,6 +7,8 @@ Este directorio contiene módulos personalizados para extender y mejorar las fun
     Permite crear solicitudes de mantenimiento directamente desde el sitio web público.
 - **maintenance_equipment_profile** (Ficha extendida de equipos)  
     Ficha genérica de equipos: código, ubicación jerárquica con sede, criticidad, estado operativo y datos técnicos; los atributos de cada tipo de equipo van como propiedades de la categoría.
+- **maintenance_equipment_energy** (Consumo eléctrico de equipos)  
+    Potencia, horas de uso y consumo mensual estimado (kWh) por equipo, ubicación y sede. Opcional, depende de `maintenance_equipment_profile`.
 
 ## Características principales
 - 🌐 Formulario web público y accesible  

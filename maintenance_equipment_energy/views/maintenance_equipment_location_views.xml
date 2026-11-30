@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="maintenance_equipment_location_view_list_inherit_energy" model="ir.ui.view">
+        <field name="name">maintenance.equipment.location.list.inherit.energy</field>
+        <field name="model">maintenance.equipment.location</field>
+        <field name="inherit_id" ref="maintenance_equipment_profile.maintenance_equipment_location_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='site_id']" position="after">
+                <field name="monthly_kwh" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_equipment_location_view_form_inherit_energy" model="ir.ui.view">
+        <field name="name">maintenance.equipment.location.form.inherit.energy</field>
+        <field name="model">maintenance.equipment.location</field>
+        <field name="inherit_id" ref="maintenance_equipment_profile.maintenance_equipment_location_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='site_id']" position="after">
+                <field name="monthly_kwh"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
