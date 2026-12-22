@@ -1,0 +1,136 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* maintenance_equipment_energy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 14:04+0000\n"
+"PO-Revision-Date: 2026-12-22 14:04+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: maintenance_equipment_energy
+#: model:ir.model,name:maintenance_equipment_energy.model_res_company
+msgid "Company"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model,name:maintenance_equipment_energy.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment__daily_usage_hours
+msgid "Daily usage (hours)"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#. odoo-python
+#: code:addons/maintenance_equipment_energy/models/maintenance_equipment.py:0
+msgid "Daily usage must be between 0 and 24 hours."
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_energy.res_config_settings_view_form_inherit_energy
+msgid ""
+"Days per month used to estimate the monthly consumption of each equipment."
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,help:maintenance_equipment_energy.field_res_company__energy_days_per_month
+#: model:ir.model.fields,help:maintenance_equipment_energy.field_res_config_settings__energy_days_per_month
+msgid ""
+"Days per month used to estimate the monthly energy consumption of equipment "
+"(rated power x daily usage hours x days per month)."
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment_location__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_res_company__display_name
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_energy.hr_equipment_view_form_inherit_energy
+msgid "Energy"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_energy.res_config_settings_view_form_inherit_energy
+msgid "Energy consumption"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_res_company__energy_days_per_month
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_res_config_settings__energy_days_per_month
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_energy.res_config_settings_view_form_inherit_energy
+msgid "Energy days per month"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#. odoo-python
+#: code:addons/maintenance_equipment_energy/models/res_company.py:0
+msgid "Energy days per month must be greater than 0 and at most 31."
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment_location__id
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_res_company__id
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model,name:maintenance_equipment_energy.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model,name:maintenance_equipment_energy.model_maintenance_equipment_location
+msgid "Maintenance Equipment Location"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment__monthly_kwh
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment_location__monthly_kwh
+msgid "Monthly consumption (kWh)"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,help:maintenance_equipment_energy.field_maintenance_equipment_location__monthly_kwh
+msgid ""
+"Monthly consumption of the active equipment in this location and all its "
+"sub-locations."
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,field_description:maintenance_equipment_energy.field_maintenance_equipment__rated_power_kw
+msgid "Rated power (kW)"
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model:ir.model.fields,help:maintenance_equipment_energy.field_maintenance_equipment__monthly_kwh
+msgid ""
+"Rated power x daily usage hours x the company's energy days per month (30 "
+"for equipment without company)."
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#. odoo-python
+#: code:addons/maintenance_equipment_energy/models/maintenance_equipment.py:0
+msgid "The rated power cannot be negative."
+msgstr ""
+
+#. module: maintenance_equipment_energy
+#: model_terms:ir.ui.view,arch_db:maintenance_equipment_energy.hr_equipment_view_tree_inherit_energy
+msgid "Total"
+msgstr ""
