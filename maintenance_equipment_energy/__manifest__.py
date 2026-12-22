@@ -1,6 +1,6 @@
 {
     "name": "Consumo eléctrico de equipos",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "summary": "Potencia, horas de uso y consumo mensual estimado (kWh) de los "
     "equipos, con totales por ubicación y sede.",
     "author": "Zinapsia",

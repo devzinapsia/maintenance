@@ -2,6 +2,8 @@
 Consumo eléctrico de equipos
 ============================
 
+This version of the module targets Odoo 20.0.
+
 Adds an estimate of the electrical consumption of maintenance equipment,
 on top of the equipment profile (``maintenance_equipment_profile``). It
 is a separate module because not every customer needs it.

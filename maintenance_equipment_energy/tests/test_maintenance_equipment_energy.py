@@ -73,14 +73,24 @@ class TestMaintenanceEquipmentEnergy(TransactionCase):
         self.assertAlmostEqual(self.site.monthly_kwh, 300.0)
 
     def test_location_sum_respects_record_rules(self):
-        # plain users only see the equipment they follow (core rule)
-        user = new_test_user(self.env, login="energy_user", groups="base.group_user")
-        followed = self._equipment(1, 10, self.room)  # 300
-        followed.message_subscribe(partner_ids=user.partner_id.ids)
-        self._equipment(5, 5, self.room)  # 750, not followed
+        # plain users only see the equipment of their companies (core rule)
+        user = new_test_user(
+            self.env,
+            login="energy_user",
+            groups="base.group_user",
+            company_id=self.company.id,
+            company_ids=[self.company.id],
+        )
+        other_company = self.env["res.company"].create({"name": "Other company"})
+        shared_room = self.env["maintenance.equipment.location"].create(
+            {"name": "Shared room", "company_id": False}
+        )
+        self._equipment(1, 10, shared_room)  # 300
+        self._equipment(5, 5, shared_room, company_id=other_company.id)  # 750
         self.env.invalidate_all()
-        self.assertAlmostEqual(self.site.monthly_kwh, 1050.0)
-        self.assertAlmostEqual(self.site.with_user(user).monthly_kwh, 300.0)
+        both = shared_room.with_context(allowed_company_ids=[self.company.id, other_company.id])
+        self.assertAlmostEqual(both.monthly_kwh, 1050.0)
+        self.assertAlmostEqual(shared_room.with_user(user).monthly_kwh, 300.0)
 
     def test_grouped_sum(self):
         self._equipment(1, 10, self.room)
