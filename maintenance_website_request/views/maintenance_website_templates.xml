@@ -13,7 +13,7 @@
                                     <t t-if="error_message">
                                         <div class="alert alert-danger">
                                             <t t-foreach="error_message" t-as="err">
-                                                <p class="mb-0"><t t-esc="err"/></p>
+                                                <p class="mb-0"><t t-out="err"/></p>
                                             </t>
                                         </div>
                                     </t>
@@ -27,7 +27,7 @@
                                                 <option value="">-- Seleccione un empleado --</option>
                                                 <t t-foreach="employees" t-as="employee">
                                                     <option t-att-value="employee.id" t-att-selected="'selected' if employee_id and str(employee.id) == str(employee_id) else None">
-                                                        <t t-esc="employee.name"/>
+                                                        <t t-out="employee.name"/>
                                                     </option>
                                                 </t>
                                             </select>
@@ -40,7 +40,7 @@
                                                 <option value="">-- Seleccione un equipo --</option>
                                                 <t t-foreach="maintenance_teams" t-as="team">
                                                     <option t-att-value="team.id" t-att-selected="'selected' if maintenance_team_id and str(team.id) == str(maintenance_team_id) else None">
-                                                        <t t-esc="team.name"/>
+                                                        <t t-out="team.name"/>
                                                     </option>
                                                 </t>
                                             </select>
@@ -53,8 +53,8 @@
                                                 <option value="">-- Seleccione un equipo --</option>
                                                 <t t-foreach="equipments" t-as="equipment">
                                                     <option t-att-value="equipment.id" t-att-selected="'selected' if equipment_id and str(equipment.id) == str(equipment_id) else None">
-                                                        <t t-esc="equipment.name"/>
-                                                        <t t-if="equipment.category_id"> - <t t-esc="equipment.category_id.name"/></t>
+                                                        <t t-out="equipment.name"/>
+                                                        <t t-if="equipment.category_id"> - <t t-out="equipment.category_id.name"/></t>
                                                     </option>
                                                 </t>
                                             </select>
@@ -67,9 +67,9 @@
                                             <div class="priority-stars-container">
                                                 <input type="hidden" name="priority" id="priority_input" t-att-value="priority or '2'"/>
                                                 <div class="priority-stars" id="priority_stars">
-                                                    <i class="fa fa-star priority-star" data-value="1"></i>
-                                                    <i class="fa fa-star priority-star" data-value="2"></i>
-                                                    <i class="fa fa-star priority-star" data-value="3"></i>
+                                                    <i class="oi oi-filled priority-star" data-icon="star" data-value="1"></i>
+                                                    <i class="oi oi-filled priority-star" data-icon="star" data-value="2"></i>
+                                                    <i class="oi oi-filled priority-star" data-icon="star" data-value="3"></i>
                                                 </div>
                                                 <small class="form-text text-muted d-block mt-2">
                                                     <span class="priority-label">Prioridad: <strong id="priority_text">Normal</strong></span>
@@ -79,7 +79,7 @@
                                         
                                         <div class="mb-3">
                                             <label class="form-label">Descripción del Problema <span class="text-danger">*</span></label>
-                                            <textarea name="description" class="form-control" rows="3" required="required" placeholder="Describa detalladamente el problema detectado..."><t t-esc="description or ''"/></textarea>
+                                            <textarea name="description" class="form-control" rows="3" required="required" placeholder="Describa detalladamente el problema detectado..."><t t-out="description or ''"/></textarea>
                                         </div>
                                         
                                         <div class="mb-4">
@@ -90,7 +90,7 @@
                                         
                                         <div class="d-grid">
                                             <button type="submit" class="btn btn-primary btn-lg">
-                                                <i class="fa fa-paper-plane me-2"></i>Enviar Solicitud
+                                                <i class="oi oi-filled me-2" data-icon="send"></i>Enviar Solicitud
                                             </button>
                                         </div>
                                         
@@ -304,16 +304,16 @@
                         <div class="col-lg-8">
                             <div class="card shadow-sm text-center">
                                 <div class="card-body p-5">
-                                    <i class="fa fa-check-circle text-success mb-4" style="font-size: 4rem;"></i>
+                                    <i class="oi oi-filled text-success mb-4" data-icon="check_circle" style="font-size: 4rem;"></i>
                                     <h1 class="mb-4">¡Solicitud Enviada Satisfactoriamente!</h1>
                                     <p class="lead mb-3">Su solicitud de mantenimiento ha sido registrada exitosamente.</p>
                                     <p class="text-muted mb-4">Nuestro equipo técnico revisará su solicitud y se pondrá en contacto con usted a la brevedad.</p>
                                     <div>
                                         <a href="/maintenance/request" class="btn btn-primary btn-lg me-2">
-                                            <i class="fa fa-plus me-2"></i>Nueva Solicitud
+                                            <i class="oi me-2" data-icon="add"></i>Nueva Solicitud
                                         </a>
                                         <a href="/" class="btn btn-outline-secondary btn-lg">
-                                            <i class="fa fa-home me-2"></i>Volver al Inicio
+                                            <i class="oi me-2" data-icon="home"></i>Volver al Inicio
                                         </a>
                                     </div>
                                 </div>

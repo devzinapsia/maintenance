@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 
-import base64
 from odoo import http, _
 from odoo.http import request
+from odoo.tools import BinaryBytes
 
 
 class MaintenanceWebsiteRequest(http.Controller):
@@ -25,7 +25,7 @@ class MaintenanceWebsiteRequest(http.Controller):
         
         return request.render('maintenance_website_request.maintenance_request_form_template', values)
 
-    @http.route('/maintenance/get_equipments', type='json', auth='public', website=True)
+    @http.route('/maintenance/get_equipments', type='jsonrpc', auth='public', website=True)
     def get_equipments_by_team(self, team_id=None, **kwargs):
         """Obtiene equipos filtrados por equipo de mantenimiento"""
         if not team_id:
@@ -95,7 +95,6 @@ class MaintenanceWebsiteRequest(http.Controller):
             # Preparar valores para la solicitud
             vals = {
                 'name': _('Solicitud desde sitio web - %s') % employee.name,
-                'request_date': request.env.cr.now(),
                 'owner_user_id': employee.user_id.id if employee.user_id else False,
                 'employee_id': employee.id,
                 'maintenance_team_id': int(post.get('maintenance_team_id')),
@@ -122,7 +121,7 @@ class MaintenanceWebsiteRequest(http.Controller):
                 # Crear el adjunto
                 request.env['ir.attachment'].sudo().create({
                     'name': attachment_file.filename,
-                    'datas': base64.b64encode(file_content),
+                    'raw': BinaryBytes(file_content),
                     'res_model': 'maintenance.request',
                     'res_id': maintenance_request.id,
                     'type': 'binary',
