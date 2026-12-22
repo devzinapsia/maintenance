@@ -1,3 +1,6 @@
+from unittest.mock import patch
+
+from odoo.exceptions import UserError
 from odoo.tests import HttpCase, new_test_user, tagged
 from odoo.tools import mute_logger
 
@@ -156,3 +159,52 @@ class TestMaintenanceWebsiteRequest(HttpCase):
         self.assertNotIn(link, self.url_open("/").text)
         self.authenticate(None, None)
         self.assertNotIn(link, self.url_open("/").text)
+
+    # Attachments and errors
+
+    def test_attachment_types(self):
+        png = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00"
+        for name, content, accepted in (
+            ("photo.png", png, True),
+            ("notes.txt", b"The screen is broken", True),
+            ("page.html", b"<html><script>alert(1)</script></html>", False),
+            ("page.pdf", b"<html><script>alert(1)</script></html>", False),
+            ("image.svg", b'<svg xmlns="http://www.w3.org/2000/svg"/>', False),
+            ("image.png", b'<svg xmlns="http://www.w3.org/2000/svg"/>', False),
+            ("program.exe", b"MZ\x90\x00", False),
+            ("no_extension", png, False),
+        ):
+            with self.subTest(name=name, content=content[:10]):
+                before = len(self._requests())
+                response = self._submit(files={"attachment": (name, content, "image/png")})
+                self.assertEqual("/thanks" in response.url, accepted)
+                self.assertEqual(len(self._requests()) - before, int(accepted))
+                self.assertEqual("must be an image" in response.text, not accepted)
+
+    def test_attachment_size(self):
+        content = b"%PDF-1.4 " + b"0" * (10 * 1024 * 1024)
+        response = self._submit(files={"attachment": ("big.pdf", content, "application/pdf")})
+        self.assertIn("cannot be larger than 10 MB", response.text)
+        self.assertFalse(self._requests())
+
+    def test_unexpected_error_is_not_shown(self):
+        create = "odoo.addons.maintenance.models.maintenance.MaintenanceRequest.create"
+        with (
+            patch(create, side_effect=ValueError("internal detail")),
+            mute_logger("odoo.addons.maintenance_website_request.controllers.main"),
+        ):
+            response = self._submit()
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("internal detail", response.text)
+        self.assertIn("could not be created", response.text)
+
+        with patch(create, side_effect=UserError("message for the user")):
+            self.assertIn("message for the user", self._submit().text)
+
+    def test_team_without_equipment(self):
+        team = self.env["maintenance.team"].create({"name": "Empty team"})
+        for team_id in (team.id, "abc", 999999999):
+            with self.subTest(team_id=team_id):
+                self.assertEqual(
+                    self.make_jsonrpc_request("/maintenance/get_equipments", {"team_id": team_id}), []
+                )

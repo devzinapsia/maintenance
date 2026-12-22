@@ -85,7 +85,7 @@
                                         <div class="mb-4">
                                             <label class="form-label">Attachment</label>
                                             <input type="file" name="attachment" class="form-control" accept="image/*,.pdf,.doc,.docx,.txt"/>
-                                            <small class="form-text text-muted">Attach related photos or documents (optional).</small>
+                                            <small class="form-text text-muted">Attach a photo or a PDF, Word or text file, up to 10 MB (optional).</small>
                                         </div>
                                         
                                         <div class="d-grid">
@@ -254,6 +254,9 @@
                             })
                             .then(response => response.json())
                             .then(data => {
+                                if (data.error) {
+                                    throw new Error(data.error.message);
+                                }
                                 const equipments = data.result;
                                 
                                 // Limpiar select de equipos

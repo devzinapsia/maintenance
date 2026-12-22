@@ -1,10 +1,26 @@
 # -*- coding: utf-8 -*-
 
+import logging
+import os
+
 from werkzeug.exceptions import Forbidden
 
 from odoo import http, _
+from odoo.exceptions import UserError
 from odoo.http import request
 from odoo.tools import BinaryBytes
+from odoo.tools.mimetypes import guess_mimetype
+
+_logger = logging.getLogger(__name__)
+
+MAX_ATTACHMENT_MB = 10
+IMAGE_EXTENSIONS = ('.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.heic', '.heif', '.tif', '.tiff')
+DOCUMENT_MIMETYPES = {
+    '.pdf': ('application/pdf',),
+    '.doc': ('application/msword', 'application/CDFV2', 'application/x-ole-storage'),
+    '.docx': ('application/vnd.openxmlformats-officedocument.wordprocessingml.document',),
+    '.txt': ('text/plain',),
+}
 
 
 class MaintenanceWebsiteRequest(http.Controller):
@@ -32,6 +48,19 @@ class MaintenanceWebsiteRequest(http.Controller):
             return request.env[model_name]
         return self._search_records(model_name, [('id', '=', record_id)])
 
+    def _check_attachment(self, filename, content):
+        """Return an error message, or False if the file is accepted. The type
+        is read from the content: the browser and the name can't be trusted."""
+        if len(content) > MAX_ATTACHMENT_MB * 1024 * 1024:
+            return _('The attachment cannot be larger than %s MB.', MAX_ATTACHMENT_MB)
+        extension = os.path.splitext(filename)[1].lower()
+        mimetype = guess_mimetype(content)
+        if extension in IMAGE_EXTENSIONS:
+            accepted = mimetype.startswith('image/') and 'svg' not in mimetype
+        else:
+            accepted = mimetype in DOCUMENT_MIMETYPES.get(extension, ())
+        return False if accepted else _('The attachment must be an image or a PDF, Word or text file.')
+
     @http.route('/maintenance/request', type='http', auth='user', website=True, sitemap=False)
     def maintenance_request_form(self, **kwargs):
         """Renderiza el formulario de solicitud de mantenimiento"""
@@ -58,16 +87,10 @@ class MaintenanceWebsiteRequest(http.Controller):
         if not team_id:
             equipments = self._search_records('maintenance.equipment')
         else:
-            # Primero intentamos con maintenance_team_id (Many2one - más común)
-            equipments = self._search_records('maintenance.equipment', [
-                ('maintenance_team_id', '=', int(team_id))
+            team = self._find_record('maintenance.team', team_id)
+            equipments = team and self._search_records('maintenance.equipment', [
+                ('maintenance_team_id', '=', team.id)
             ])
-            
-            # Si no encuentra nada, intenta con maintenance_team_ids (Many2many)
-            if not equipments:
-                equipments = self._search_records('maintenance.equipment', [
-                    ('maintenance_team_ids', 'in', [int(team_id)])
-                ])
         
         return [{
             'id': eq.id,
@@ -106,6 +129,15 @@ class MaintenanceWebsiteRequest(http.Controller):
                 error[field] = 'invalid'
         if 'invalid' in error.values():
             error_message.append(_('The selected employee, department or equipment is not valid.'))
+        
+        attachment_file = request.httprequest.files.get('attachment')
+        file_content = b''
+        if attachment_file and attachment_file.filename:
+            file_content = attachment_file.read(MAX_ATTACHMENT_MB * 1024 * 1024 + 1)
+            attachment_error = self._check_attachment(attachment_file.filename, file_content)
+            if attachment_error:
+                error['attachment'] = 'invalid_file'
+                error_message.append(attachment_error)
         
         # Si hay errores, volver a mostrar el formulario con los errores
         if error:
@@ -151,29 +183,28 @@ class MaintenanceWebsiteRequest(http.Controller):
             # sudo: users may only create their own requests, but here they can
             # ask on behalf of another employee. All the records in vals were
             # checked above with the rights of the user.
-            maintenance_request = request.env['maintenance.request'].sudo().create(vals)
-            
-            # Procesar archivo adjunto si existe
-            attachment_file = request.httprequest.files.get('attachment')
-            if attachment_file and attachment_file.filename:
-                # Leer el contenido del archivo
-                file_content = attachment_file.read()
-                
-                # Crear el adjunto
-                # sudo: only on the request that was just created
-                request.env['ir.attachment'].sudo().create({
-                    'name': attachment_file.filename,
-                    'raw': BinaryBytes(file_content),
-                    'res_model': 'maintenance.request',
-                    'res_id': maintenance_request.id,
-                    'type': 'binary',
-                })
+            # savepoint: leave the cursor usable to show the form again
+            with request.env.cr.savepoint():
+                maintenance_request = request.env['maintenance.request'].sudo().create(vals)
+                if file_content:
+                    # sudo: only on the request that was just created
+                    request.env['ir.attachment'].sudo().create({
+                        'name': attachment_file.filename,
+                        'raw': BinaryBytes(file_content),
+                        'res_model': 'maintenance.request',
+                        'res_id': maintenance_request.id,
+                        'type': 'binary',
+                    })
             
             # Redirigir a página de confirmación
             return request.redirect('/maintenance/request/thanks?request_id=%s' % maintenance_request.id)
             
         except Exception as e:
-            error_message.append(_('Error creating the request: %s') % str(e))
+            if isinstance(e, UserError):
+                error_message.append(_('Error creating the request: %s') % str(e))
+            else:
+                _logger.exception("Maintenance request from the website failed")
+                error_message.append(_('The request could not be created. Try again or contact the administrator.'))
             
             employees = self._search_records('hr.employee')
             equipments = self._search_records('maintenance.equipment')

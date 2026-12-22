@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 14:18+0000\n"
-"PO-Revision-Date: 2026-12-22 14:18+0000\n"
+"POT-Creation-Date: 2026-12-22 14:30+0000\n"
+"PO-Revision-Date: 2026-12-22 14:30+0000\n"
 "Last-Translator: Zinapsia\n"
 "Language-Team: \n"
 "Language: es\n"
@@ -69,11 +69,11 @@ msgstr ""
 #. module: maintenance_website_request
 #: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
 msgid ""
-"<small class=\"form-text text-muted\">Attach related photos or documents "
-"(optional).</small>"
+"<small class=\"form-text text-muted\">Attach a photo or a PDF, Word or text "
+"file, up to 10 MB (optional).</small>"
 msgstr ""
-"<small class=\"form-text text-muted\">Adjunte fotos o documentos "
-"relacionados (opcional).</small>"
+"<small class=\"form-text text-muted\">Adjunte una foto o un archivo PDF, "
+"Word o de texto, de hasta 10 MB (opcional).</small>"
 
 #. module: maintenance_website_request
 #: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
@@ -191,6 +191,18 @@ msgstr "Seleccione primero un departamento para filtrar los equipos."
 #. module: maintenance_website_request
 #. odoo-python
 #: code:addons/maintenance_website_request/controllers/main.py:0
+msgid "The attachment cannot be larger than %s MB."
+msgstr "El adjunto no puede superar los %s MB."
+
+#. module: maintenance_website_request
+#. odoo-python
+#: code:addons/maintenance_website_request/controllers/main.py:0
+msgid "The attachment must be an image or a PDF, Word or text file."
+msgstr "El adjunto debe ser una imagen o un archivo PDF, Word o de texto."
+
+#. module: maintenance_website_request
+#. odoo-python
+#: code:addons/maintenance_website_request/controllers/main.py:0
 msgid "The description must have at least 10 characters."
 msgstr "La descripción debe tener al menos 10 caracteres."
 
@@ -198,6 +210,15 @@ msgstr "La descripción debe tener al menos 10 caracteres."
 #: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
 msgid "The equipment could not be loaded. Try again."
 msgstr "Error al cargar equipos. Intente nuevamente."
+
+#. module: maintenance_website_request
+#. odoo-python
+#: code:addons/maintenance_website_request/controllers/main.py:0
+msgid ""
+"The request could not be created. Try again or contact the administrator."
+msgstr ""
+"No se pudo crear la solicitud. Intente nuevamente o contacte al "
+"administrador."
 
 #. module: maintenance_website_request
 #. odoo-python
