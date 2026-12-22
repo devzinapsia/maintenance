@@ -1,4 +1,5 @@
-from odoo.tests import HttpCase, tagged
+from odoo.tests import HttpCase, new_test_user, tagged
+from odoo.tools import mute_logger
 
 
 @tagged("post_install", "-at_install")
@@ -18,11 +19,24 @@ class TestMaintenanceWebsiteRequest(HttpCase):
             }
         )
 
+        cls.user = new_test_user(cls.env, login="web_user", groups="base.group_user")
+        cls.portal_user = new_test_user(cls.env, login="web_portal", groups="base.group_portal")
+        cls.other_company = cls.env["res.company"].create({"name": "Other company"})
+        cls.foreign_equipment = cls.env["maintenance.equipment"].create(
+            {"name": "Foreign equipment", "company_id": cls.other_company.id}
+        )
+        cls.foreign_employee = cls.env["hr.employee"].create(
+            {"name": "Foreign employee", "company_id": cls.other_company.id}
+        )
+
+    def setUp(self):
+        super().setUp()
+        self.authenticate("web_user", "web_user")
+
     def _requests(self):
         return self.env["maintenance.request"].search([("equipment_id", "=", self.equipment.id)])
 
     def _submit(self, files=None, **values):
-        self.authenticate(None, None)
         data = {
             "csrf_token": self.csrf_token(),
             "employee_id": self.employee.id,
@@ -73,3 +87,72 @@ class TestMaintenanceWebsiteRequest(HttpCase):
     def test_equipment_by_team(self):
         result = self.make_jsonrpc_request("/maintenance/get_equipments", {"team_id": self.team.id})
         self.assertEqual([equipment["name"] for equipment in result], ["Web equipment"])
+
+    # Access
+
+    def test_user_can_follow_request_of_another_employee(self):
+        self._submit()
+        self.assertTrue(self._requests().with_user(self.user).has_access("read"))
+
+    def test_anonymous_must_log_in(self):
+        self.authenticate(None, None)
+        for url in ("/maintenance/request", "/maintenance/request/thanks"):
+            response = self.url_open(url)
+            self.assertIn("/web/login", response.url)
+            self.assertNotIn("Web employee", response.text)
+        response = self._submit()
+        self.assertNotIn("/maintenance/request/thanks", response.url)
+        self.assertFalse(self._requests())
+        response = self._call_equipments()
+        self.assertIn("error", response.json())
+        self.assertNotIn("result", response.json())
+
+    def _call_equipments(self):
+        return self.url_open(
+            "/maintenance/get_equipments",
+            json={"jsonrpc": "2.0", "method": "call", "params": {}},
+        )
+
+    @mute_logger("odoo.http")
+    def test_portal_user_is_forbidden(self):
+        self.authenticate("web_portal", "web_portal")
+        for url in ("/maintenance/request", "/maintenance/request/thanks"):
+            self.assertEqual(self.url_open(url).status_code, 403)
+        self.assertEqual(self._submit().status_code, 403)
+        self.assertFalse(self._requests())
+        self.assertNotIn("Web equipment", self._call_equipments().text)
+
+    def test_other_companies_are_not_visible(self):
+        response = self.url_open("/maintenance/request")
+        self.assertIn("Web employee", response.text)
+        self.assertNotIn("Foreign", response.text)
+        names = [equipment["name"] for equipment in self._call_equipments().json()["result"]]
+        self.assertIn("Web equipment", names)
+        self.assertNotIn("Foreign equipment", names)
+
+        self.user.company_ids += self.other_company
+        response = self.url_open("/maintenance/request")
+        self.assertIn("Foreign equipment", response.text)
+        self.assertIn("Foreign employee", response.text)
+
+    def test_submit_rejects_records_the_user_cannot_read(self):
+        count = self.env["maintenance.request"].search_count([])
+        for values in (
+            {"equipment_id": self.foreign_equipment.id},
+            {"employee_id": self.foreign_employee.id},
+            {"maintenance_team_id": 999999999},
+            {"equipment_id": "abc"},
+        ):
+            with self.subTest(values=values):
+                response = self._submit(**values)
+                self.assertNotIn("/thanks", response.url)
+                self.assertIn("no es válido", response.text)
+        self.assertEqual(self.env["maintenance.request"].search_count([]), count)
+
+    def test_menu_only_for_internal_users(self):
+        link = 'href="/maintenance/request"'
+        self.assertIn(link, self.url_open("/").text)
+        self.authenticate("web_portal", "web_portal")
+        self.assertNotIn(link, self.url_open("/").text)
+        self.authenticate(None, None)
+        self.assertNotIn(link, self.url_open("/").text)

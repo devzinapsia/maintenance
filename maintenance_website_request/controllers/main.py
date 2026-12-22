@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 
+from werkzeug.exceptions import Forbidden
+
 from odoo import http, _
 from odoo.http import request
 from odoo.tools import BinaryBytes
@@ -7,13 +9,37 @@ from odoo.tools import BinaryBytes
 
 class MaintenanceWebsiteRequest(http.Controller):
 
-    @http.route('/maintenance/request', type='http', auth='public', website=True, sitemap=True)
+    def _check_internal_user(self):
+        """The form lists employees and equipment: internal users only."""
+        if not request.env.user._is_internal():
+            raise Forbidden()
+
+    def _search_records(self, model_name, domain=()):
+        """Search with the access rights of the user, in all their companies
+        (the website restricts the context to its own company). The domain on
+        the company is needed for employees: internal users may read the public
+        data of the employees of every company."""
+        company_ids = request.env.user.company_ids.ids
+        return request.env[model_name].with_context(allowed_company_ids=company_ids).search([
+            ('company_id', 'in', company_ids + [False]), *domain,
+        ])
+
+    def _find_record(self, model_name, record_id):
+        """Return the posted record, empty if it is not in the form's lists."""
+        try:
+            record_id = int(record_id)
+        except (TypeError, ValueError):
+            return request.env[model_name]
+        return self._search_records(model_name, [('id', '=', record_id)])
+
+    @http.route('/maintenance/request', type='http', auth='user', website=True, sitemap=False)
     def maintenance_request_form(self, **kwargs):
         """Renderiza el formulario de solicitud de mantenimiento"""
+        self._check_internal_user()
         # Obtener empleados, equipos y equipos de mantenimiento disponibles
-        employees = request.env['hr.employee'].sudo().search([])
-        equipments = request.env['maintenance.equipment'].sudo().search([])
-        maintenance_teams = request.env['maintenance.team'].sudo().search([])
+        employees = self._search_records('hr.employee')
+        equipments = self._search_records('maintenance.equipment')
+        maintenance_teams = self._search_records('maintenance.team')
         
         values = {
             'employees': employees,
@@ -25,20 +51,21 @@ class MaintenanceWebsiteRequest(http.Controller):
         
         return request.render('maintenance_website_request.maintenance_request_form_template', values)
 
-    @http.route('/maintenance/get_equipments', type='jsonrpc', auth='public', website=True)
+    @http.route('/maintenance/get_equipments', type='jsonrpc', auth='user', website=True)
     def get_equipments_by_team(self, team_id=None, **kwargs):
         """Obtiene equipos filtrados por equipo de mantenimiento"""
+        self._check_internal_user()
         if not team_id:
-            equipments = request.env['maintenance.equipment'].sudo().search([])
+            equipments = self._search_records('maintenance.equipment')
         else:
             # Primero intentamos con maintenance_team_id (Many2one - más común)
-            equipments = request.env['maintenance.equipment'].sudo().search([
+            equipments = self._search_records('maintenance.equipment', [
                 ('maintenance_team_id', '=', int(team_id))
             ])
             
             # Si no encuentra nada, intenta con maintenance_team_ids (Many2many)
             if not equipments:
-                equipments = request.env['maintenance.equipment'].sudo().search([
+                equipments = self._search_records('maintenance.equipment', [
                     ('maintenance_team_ids', 'in', [int(team_id)])
                 ])
         
@@ -48,9 +75,10 @@ class MaintenanceWebsiteRequest(http.Controller):
             'category': eq.category_id.name if eq.category_id else ''
         } for eq in equipments]
 
-    @http.route('/maintenance/request/submit', type='http', auth='public', website=True, methods=['POST'], csrf=True)
+    @http.route('/maintenance/request/submit', type='http', auth='user', website=True, methods=['POST'], csrf=True)
     def maintenance_request_submit(self, **post):
         """Procesa el envío del formulario de solicitud de mantenimiento"""
+        self._check_internal_user()
         error = {}
         error_message = []
         
@@ -65,11 +93,25 @@ class MaintenanceWebsiteRequest(http.Controller):
             error['description'] = 'too_short'
             error_message.append(_('La descripción debe tener al menos 10 caracteres.'))
         
+        # Only accept records that the user may read
+        employee = self._find_record('hr.employee', post.get('employee_id'))
+        maintenance_team = self._find_record('maintenance.team', post.get('maintenance_team_id'))
+        equipment = self._find_record('maintenance.equipment', post.get('equipment_id'))
+        for field, record in (
+            ('employee_id', employee),
+            ('maintenance_team_id', maintenance_team),
+            ('equipment_id', equipment),
+        ):
+            if field not in error and not record:
+                error[field] = 'invalid'
+        if 'invalid' in error.values():
+            error_message.append(_('El empleado, el departamento o el equipo seleccionado no es válido.'))
+        
         # Si hay errores, volver a mostrar el formulario con los errores
         if error:
-            employees = request.env['hr.employee'].sudo().search([])
-            equipments = request.env['maintenance.equipment'].sudo().search([])
-            maintenance_teams = request.env['maintenance.team'].sudo().search([])
+            employees = self._search_records('hr.employee')
+            equipments = self._search_records('maintenance.equipment')
+            maintenance_teams = self._search_records('maintenance.team')
             
             values = {
                 'employees': employees,
@@ -88,16 +130,12 @@ class MaintenanceWebsiteRequest(http.Controller):
         
         # Crear la solicitud de mantenimiento
         try:
-            # Obtener el empleado y equipo seleccionados
-            employee = request.env['hr.employee'].sudo().browse(int(post.get('employee_id')))
-            equipment = request.env['maintenance.equipment'].sudo().browse(int(post.get('equipment_id')))
-            
             # Preparar valores para la solicitud
             vals = {
                 'name': _('Solicitud desde sitio web - %s') % employee.name,
                 'owner_user_id': employee.user_id.id if employee.user_id else False,
                 'employee_id': employee.id,
-                'maintenance_team_id': int(post.get('maintenance_team_id')),
+                'maintenance_team_id': maintenance_team.id,
                 'equipment_id': equipment.id,
                 'description': post.get('description'),
                 'maintenance_type': 'corrective',
@@ -110,6 +148,9 @@ class MaintenanceWebsiteRequest(http.Controller):
                 vals['company_id'] = equipment.company_id.id
             
             # Crear la solicitud
+            # sudo: users may only create their own requests, but here they can
+            # ask on behalf of another employee. All the records in vals were
+            # checked above with the rights of the user.
             maintenance_request = request.env['maintenance.request'].sudo().create(vals)
             
             # Procesar archivo adjunto si existe
@@ -119,6 +160,7 @@ class MaintenanceWebsiteRequest(http.Controller):
                 file_content = attachment_file.read()
                 
                 # Crear el adjunto
+                # sudo: only on the request that was just created
                 request.env['ir.attachment'].sudo().create({
                     'name': attachment_file.filename,
                     'raw': BinaryBytes(file_content),
@@ -133,9 +175,9 @@ class MaintenanceWebsiteRequest(http.Controller):
         except Exception as e:
             error_message.append(_('Error al crear la solicitud: %s') % str(e))
             
-            employees = request.env['hr.employee'].sudo().search([])
-            equipments = request.env['maintenance.equipment'].sudo().search([])
-            maintenance_teams = request.env['maintenance.team'].sudo().search([])
+            employees = self._search_records('hr.employee')
+            equipments = self._search_records('maintenance.equipment')
+            maintenance_teams = self._search_records('maintenance.team')
             
             values = {
                 'employees': employees,
@@ -152,9 +194,10 @@ class MaintenanceWebsiteRequest(http.Controller):
             
             return request.render('maintenance_website_request.maintenance_request_form_template', values)
 
-    @http.route('/maintenance/request/thanks', type='http', auth='public', website=True)
+    @http.route('/maintenance/request/thanks', type='http', auth='user', website=True)
     def maintenance_request_thanks(self, **kwargs):
         """Página de agradecimiento después de enviar la solicitud"""
+        self._check_internal_user()
         request_id = kwargs.get('request_id')
         
         values = {

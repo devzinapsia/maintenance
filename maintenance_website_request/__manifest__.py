@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Maintenance Website Request',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.0.1',
     'category': 'Maintenance',
     'summary': 'Crear solicitudes de mantenimiento desde el sitio web',
     'description': """
