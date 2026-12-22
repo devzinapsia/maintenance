@@ -8,7 +8,7 @@
                         <div class="col-lg-8">
                             <div class="card shadow-sm">
                                 <div class="card-body p-4">
-                                    <h1 class="text-center mb-4">Solicitud de Mantenimiento</h1>
+                                    <h1 class="text-center mb-4">Maintenance request</h1>
                                     
                                     <t t-if="error_message">
                                         <div class="alert alert-danger">
@@ -22,35 +22,35 @@
                                         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
                                         
                                         <div class="mb-3">
-                                            <label class="form-label">Responsable (Solicitado por) <span class="text-danger">*</span></label>
+                                            <label class="form-label">Requested by <span class="text-danger">*</span></label>
                                             <select name="employee_id" class="form-select" required="required">
-                                                <option value="">-- Seleccione un empleado --</option>
+                                                <option value="">-- Select an employee --</option>
                                                 <t t-foreach="employees" t-as="employee">
                                                     <option t-att-value="employee.id" t-att-selected="'selected' if employee_id and str(employee.id) == str(employee_id) else None">
                                                         <t t-out="employee.name"/>
                                                     </option>
                                                 </t>
                                             </select>
-                                            <small class="form-text text-muted">Seleccione el empleado que solicita el mantenimiento.</small>
+                                            <small class="form-text text-muted">Select the employee who requests the maintenance.</small>
                                         </div>
                                         
                                         <div class="mb-3">
-                                            <label class="form-label">Departamento <span class="text-danger">*</span></label>
+                                            <label class="form-label">Department <span class="text-danger">*</span></label>
                                             <select name="maintenance_team_id" class="form-select" required="required">
-                                                <option value="">-- Seleccione un equipo --</option>
+                                                <option value="">-- Select a department --</option>
                                                 <t t-foreach="maintenance_teams" t-as="team">
                                                     <option t-att-value="team.id" t-att-selected="'selected' if maintenance_team_id and str(team.id) == str(maintenance_team_id) else None">
                                                         <t t-out="team.name"/>
                                                     </option>
                                                 </t>
                                             </select>
-                                            <small class="form-text text-muted">Seleccione el equipo que gestionará esta solicitud.</small>
+                                            <small class="form-text text-muted">Select the team that will handle this request.</small>
                                         </div>
                                         
                                         <div class="mb-3">
-                                            <label class="form-label">Equipo Averiado <span class="text-danger">*</span></label>
+                                            <label class="form-label">Faulty equipment <span class="text-danger">*</span></label>
                                             <select name="equipment_id" class="form-select" required="required">
-                                                <option value="">-- Seleccione un equipo --</option>
+                                                <option value="">-- Select an equipment --</option>
                                                 <t t-foreach="equipments" t-as="equipment">
                                                     <option t-att-value="equipment.id" t-att-selected="'selected' if equipment_id and str(equipment.id) == str(equipment_id) else None">
                                                         <t t-out="equipment.name"/>
@@ -58,12 +58,12 @@
                                                     </option>
                                                 </t>
                                             </select>
-                                            <small class="form-text text-muted" id="equipment-help">Seleccione primero un departamento para filtrar los equipos.</small>
+                                            <small class="form-text text-muted" id="equipment-help">Select a department first to filter the equipment.</small>
                                         </div>
                                         
                                         <!-- CAMPO DE PRIORIDAD -->
                                         <div class="mb-3">
-                                            <label class="form-label">Prioridad <span class="text-danger">*</span></label>
+                                            <label class="form-label">Priority <span class="text-danger">*</span></label>
                                             <div class="priority-stars-container">
                                                 <input type="hidden" name="priority" id="priority_input" t-att-value="priority or '2'"/>
                                                 <div class="priority-stars" id="priority_stars">
@@ -72,35 +72,48 @@
                                                     <i class="oi oi-filled priority-star" data-icon="star" data-value="3"></i>
                                                 </div>
                                                 <small class="form-text text-muted d-block mt-2">
-                                                    <span class="priority-label">Prioridad: <strong id="priority_text">Normal</strong></span>
+                                                    <span class="priority-label">Priority: <strong id="priority_text">Normal</strong></span>
                                                 </small>
                                             </div>
                                         </div>
                                         
                                         <div class="mb-3">
-                                            <label class="form-label">Descripción del Problema <span class="text-danger">*</span></label>
-                                            <textarea name="description" class="form-control" rows="3" required="required" placeholder="Describa detalladamente el problema detectado..."><t t-out="description or ''"/></textarea>
+                                            <label class="form-label">Problem description <span class="text-danger">*</span></label>
+                                            <textarea name="description" class="form-control" rows="3" required="required" placeholder="Describe the problem in detail..."><t t-out="description or ''"/></textarea>
                                         </div>
                                         
                                         <div class="mb-4">
-                                            <label class="form-label">Archivo adjunto</label>
+                                            <label class="form-label">Attachment</label>
                                             <input type="file" name="attachment" class="form-control" accept="image/*,.pdf,.doc,.docx,.txt"/>
-                                            <small class="form-text text-muted">Adjunte fotos o documentos relacionados (opcional).</small>
+                                            <small class="form-text text-muted">Attach related photos or documents (optional).</small>
                                         </div>
                                         
                                         <div class="d-grid">
                                             <button type="submit" class="btn btn-primary btn-lg">
-                                                <i class="oi oi-filled me-2" data-icon="send"></i>Enviar Solicitud
+                                                <i class="oi oi-filled me-2" data-icon="send"></i>Send request
                                             </button>
                                         </div>
                                         
-                                        <p class="text-center text-muted mt-3 mb-0"><small>* Campos obligatorios</small></p>
+                                        <p class="text-center text-muted mt-3 mb-0"><small>* Required fields</small></p>
                                     </form>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
+            
+            <!-- Texts used by the script below, here so they can be translated -->
+            <div class="d-none" id="maintenance_request_texts">
+                <p data-text="1">Low</p>
+                <p data-text="2">Normal</p>
+                <p data-text="3">High</p>
+                <p data-text="loading">Loading...</p>
+                <p data-text="select_department">Select a department first to filter the equipment.</p>
+                <p data-text="available">equipment available in this department.</p>
+                <p data-text="none_option">⚠ No equipment assigned to this department</p>
+                <p data-text="none">No equipment assigned to this department. Contact the administrator.</p>
+                <p data-text="error">The equipment could not be loaded. Try again.</p>
             </div>
             
             <!-- CSS PARA LAS ESTRELLAS Y EQUIPOS -->
@@ -145,7 +158,7 @@
                 }
                 
                 .loading-equipments::after {
-                    content: " (Cargando...)";
+                    content: " (" attr(data-loading) ")";
                     color: #6c757d;
                     font-style: italic;
                     font-size: 0.875rem;
@@ -162,11 +175,10 @@
                     const priorityInput = document.getElementById('priority_input');
                     const priorityText = document.getElementById('priority_text');
                     
-                    const priorityLabels = {
-                        '1': 'Baja',
-                        '2': 'Normal',
-                        '3': 'Alta'
-                    };
+                    const texts = {};
+                    document.querySelectorAll('#maintenance_request_texts [data-text]').forEach(el => {
+                        texts[el.dataset.text] = el.textContent;
+                    });
                     
                     // Inicializar con valor por defecto
                     updateStars(priorityInput.value || '2');
@@ -190,7 +202,7 @@
                     
                     function updateStars(value) {
                         highlightStars(value);
-                        priorityText.textContent = priorityLabels[value] || 'Normal';
+                        priorityText.textContent = texts[value] || texts['2'];
                     }
                     
                     function highlightStars(value) {
@@ -216,13 +228,14 @@
                             if (!teamId) {
                                 // Si no hay departamento seleccionado, mostrar todos
                                 restoreAllEquipments();
-                                equipmentHelp.textContent = 'Seleccione primero un departamento para filtrar los equipos.';
+                                equipmentHelp.textContent = texts.select_department;
                                 return;
                             }
                             
                             // Mostrar loading
                             equipmentSelect.disabled = true;
                             const equipmentLabel = equipmentSelect.parentElement.querySelector('label');
+                            equipmentLabel.dataset.loading = texts.loading;
                             equipmentLabel.classList.add('loading-equipments');
                             
                             // Llamada AJAX para obtener equipos del departamento
@@ -244,7 +257,7 @@
                                 const equipments = data.result;
                                 
                                 // Limpiar select de equipos
-                                equipmentSelect.innerHTML = '<option value="">-- Seleccione un equipo --</option>';
+                                equipmentSelect.replaceChildren(originalEquipments[0].cloneNode(true));
                                 
                                 if (equipments && equipments.length > 0) {
                                     // Agregar equipos filtrados
@@ -254,17 +267,17 @@
                                         option.textContent = eq.name + (eq.category ? ' - ' + eq.category : '');
                                         equipmentSelect.appendChild(option);
                                     });
-                                    equipmentHelp.textContent = equipments.length + ' equipo(s) disponible(s) para este departamento.';
+                                    equipmentHelp.textContent = equipments.length + ' ' + texts.available;
                                     equipmentHelp.classList.remove('text-danger');
                                     equipmentHelp.classList.add('text-success');
                                 } else {
                                     // No hay equipos para este departamento
                                     const option = document.createElement('option');
                                     option.value = '';
-                                    option.textContent = '⚠ No hay equipos asignados a este departamento';
+                                    option.textContent = texts.none_option;
                                     option.disabled = true;
                                     equipmentSelect.appendChild(option);
-                                    equipmentHelp.textContent = 'No hay equipos asignados a este departamento. Contacte al administrador.';
+                                    equipmentHelp.textContent = texts.none;
                                     equipmentHelp.classList.remove('text-success');
                                     equipmentHelp.classList.add('text-danger');
                                 }
@@ -278,7 +291,7 @@
                                 restoreAllEquipments();
                                 equipmentSelect.disabled = false;
                                 equipmentLabel.classList.remove('loading-equipments');
-                                equipmentHelp.textContent = 'Error al cargar equipos. Intente nuevamente.';
+                                equipmentHelp.textContent = texts.error;
                                 equipmentHelp.classList.add('text-danger');
                             });
                         });
@@ -305,15 +318,15 @@
                             <div class="card shadow-sm text-center">
                                 <div class="card-body p-5">
                                     <i class="oi oi-filled text-success mb-4" data-icon="check_circle" style="font-size: 4rem;"></i>
-                                    <h1 class="mb-4">¡Solicitud Enviada Satisfactoriamente!</h1>
-                                    <p class="lead mb-3">Su solicitud de mantenimiento ha sido registrada exitosamente.</p>
-                                    <p class="text-muted mb-4">Nuestro equipo técnico revisará su solicitud y se pondrá en contacto con usted a la brevedad.</p>
+                                    <h1 class="mb-4">Request sent</h1>
+                                    <p class="lead mb-3">Your maintenance request has been registered.</p>
+                                    <p class="text-muted mb-4">Our technical team will review your request and contact you soon.</p>
                                     <div>
                                         <a href="/maintenance/request" class="btn btn-primary btn-lg me-2">
-                                            <i class="oi me-2" data-icon="add"></i>Nueva Solicitud
+                                            <i class="oi me-2" data-icon="add"></i>New request
                                         </a>
                                         <a href="/" class="btn btn-outline-secondary btn-lg">
-                                            <i class="oi me-2" data-icon="home"></i>Volver al Inicio
+                                            <i class="oi me-2" data-icon="home"></i>Back to home
                                         </a>
                                     </div>
                                 </div>
@@ -326,7 +339,7 @@
     </template>
 
     <record id="menu_maintenance_request" model="website.menu">
-        <field name="name">Solicitud de Mantenimiento</field>
+        <field name="name">Maintenance request</field>
         <field name="url">/maintenance/request</field>
         <field name="parent_id" ref="website.main_menu"/>
         <field name="sequence">80</field>

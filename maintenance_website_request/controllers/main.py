@@ -91,7 +91,7 @@ class MaintenanceWebsiteRequest(http.Controller):
         # Validación de descripción
         if post.get('description') and len(post.get('description').strip()) < 10:
             error['description'] = 'too_short'
-            error_message.append(_('La descripción debe tener al menos 10 caracteres.'))
+            error_message.append(_('The description must have at least 10 characters.'))
         
         # Only accept records that the user may read
         employee = self._find_record('hr.employee', post.get('employee_id'))
@@ -105,7 +105,7 @@ class MaintenanceWebsiteRequest(http.Controller):
             if field not in error and not record:
                 error[field] = 'invalid'
         if 'invalid' in error.values():
-            error_message.append(_('El empleado, el departamento o el equipo seleccionado no es válido.'))
+            error_message.append(_('The selected employee, department or equipment is not valid.'))
         
         # Si hay errores, volver a mostrar el formulario con los errores
         if error:
@@ -132,7 +132,7 @@ class MaintenanceWebsiteRequest(http.Controller):
         try:
             # Preparar valores para la solicitud
             vals = {
-                'name': _('Solicitud desde sitio web - %s') % employee.name,
+                'name': _('Website request - %s') % employee.name,
                 'owner_user_id': employee.user_id.id if employee.user_id else False,
                 'employee_id': employee.id,
                 'maintenance_team_id': maintenance_team.id,
@@ -173,7 +173,7 @@ class MaintenanceWebsiteRequest(http.Controller):
             return request.redirect('/maintenance/request/thanks?request_id=%s' % maintenance_request.id)
             
         except Exception as e:
-            error_message.append(_('Error al crear la solicitud: %s') % str(e))
+            error_message.append(_('Error creating the request: %s') % str(e))
             
             employees = self._search_records('hr.employee')
             equipments = self._search_records('maintenance.equipment')

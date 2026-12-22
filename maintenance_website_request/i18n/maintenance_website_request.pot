@@ -1,0 +1,212 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* maintenance_website_request
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 14:18+0000\n"
+"PO-Revision-Date: 2026-12-22 14:18+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "-- Select a department --"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "-- Select an employee --"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "-- Select an equipment --"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_thanks_template
+msgid "<i class=\"oi me-2\" data-icon=\"add\"/>New request"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_thanks_template
+msgid "<i class=\"oi me-2\" data-icon=\"home\"/>Back to home"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "<i class=\"oi oi-filled me-2\" data-icon=\"send\"/>Send request"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid ""
+"<small class=\"form-text text-muted d-block mt-2\">\n"
+"                                                    <span class=\"priority-label\">Priority: <strong id=\"priority_text\">Normal</strong></span>\n"
+"                                                </small>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid ""
+"<small class=\"form-text text-muted\" id=\"equipment-help\">Select a "
+"department first to filter the equipment.</small>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid ""
+"<small class=\"form-text text-muted\">Attach related photos or documents "
+"(optional).</small>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid ""
+"<small class=\"form-text text-muted\">Select the employee who requests the "
+"maintenance.</small>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid ""
+"<small class=\"form-text text-muted\">Select the team that will handle this "
+"request.</small>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "<small>* Required fields</small>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Attachment"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Department <span class=\"text-danger\">*</span>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Describe the problem in detail..."
+msgstr ""
+
+#. module: maintenance_website_request
+#. odoo-python
+#: code:addons/maintenance_website_request/controllers/main.py:0
+msgid "Error creating the request: %s"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Faulty equipment <span class=\"text-danger\">*</span>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "High"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Loading..."
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Low"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model:website.menu,name:maintenance_website_request.menu_maintenance_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Maintenance request"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "No equipment assigned to this department. Contact the administrator."
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Normal"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_thanks_template
+msgid "Our technical team will review your request and contact you soon."
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Priority <span class=\"text-danger\">*</span>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Problem description <span class=\"text-danger\">*</span>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_thanks_template
+msgid "Request sent"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Requested by <span class=\"text-danger\">*</span>"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "Select a department first to filter the equipment."
+msgstr ""
+
+#. module: maintenance_website_request
+#. odoo-python
+#: code:addons/maintenance_website_request/controllers/main.py:0
+msgid "The description must have at least 10 characters."
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "The equipment could not be loaded. Try again."
+msgstr ""
+
+#. module: maintenance_website_request
+#. odoo-python
+#: code:addons/maintenance_website_request/controllers/main.py:0
+msgid "The selected employee, department or equipment is not valid."
+msgstr ""
+
+#. module: maintenance_website_request
+#. odoo-python
+#: code:addons/maintenance_website_request/controllers/main.py:0
+msgid "Website request - %s"
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_thanks_template
+msgid "Your maintenance request has been registered."
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "equipment available in this department."
+msgstr ""
+
+#. module: maintenance_website_request
+#: model_terms:ir.ui.view,arch_db:maintenance_website_request.maintenance_request_form_template
+msgid "⚠ No equipment assigned to this department"
+msgstr ""

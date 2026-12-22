@@ -51,7 +51,7 @@ class TestMaintenanceWebsiteRequest(HttpCase):
     def test_form_renders(self):
         response = self.url_open("/maintenance/request")
         self.assertEqual(response.status_code, 200)
-        self.assertIn("Solicitud de Mantenimiento", response.text)
+        self.assertIn("Maintenance request", response.text)
         self.assertIn("Web equipment", response.text)
         self.assertEqual(response.text.count('data-icon="star"'), 3)
 
@@ -81,7 +81,7 @@ class TestMaintenanceWebsiteRequest(HttpCase):
 
     def test_submit_validates_description(self):
         response = self._submit(description="short")
-        self.assertIn("al menos 10 caracteres", response.text)
+        self.assertIn("at least 10 characters", response.text)
         self.assertFalse(self._requests())
 
     def test_equipment_by_team(self):
@@ -146,7 +146,7 @@ class TestMaintenanceWebsiteRequest(HttpCase):
             with self.subTest(values=values):
                 response = self._submit(**values)
                 self.assertNotIn("/thanks", response.url)
-                self.assertIn("no es válido", response.text)
+                self.assertIn("is not valid", response.text)
         self.assertEqual(self.env["maintenance.request"].search_count([]), count)
 
     def test_menu_only_for_internal_users(self):
