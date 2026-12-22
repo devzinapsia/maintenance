@@ -4,14 +4,14 @@ Este directorio contiene módulos personalizados para extender y mejorar las fun
 
 ## 📦 Módulos incluidos
 - **maintenance_website_request**  
-    Permite crear solicitudes de mantenimiento directamente desde el sitio web público.
+    Permite crear solicitudes de mantenimiento desde el sitio web, con un usuario interno.
 - **maintenance_equipment_profile** (Ficha extendida de equipos)  
     Ficha genérica de equipos: código, ubicación jerárquica con sede, criticidad, estado operativo y datos técnicos; los atributos de cada tipo de equipo van como propiedades de la categoría.
 - **maintenance_equipment_energy** (Consumo eléctrico de equipos)  
     Potencia, horas de uso y consumo mensual estimado (kWh) por equipo, ubicación y sede. Opcional, depende de `maintenance_equipment_profile`.
 
 ## Características principales
-- 🌐 Formulario web público y accesible  
+- 🌐 Formulario web para usuarios internos (requiere iniciar sesión)  
 - 👤 Selección de empleado responsable  
 - 🔧 Selección de equipo averiado  
 - 📝 Descripción detallada del problema  
@@ -22,12 +22,12 @@ Este directorio contiene módulos personalizados para extender y mejorar las fun
 - ✅ Estable
 
 ## Versión compatible
-- Odoo 18, 19 y Odoo.sh
+- Odoo 20 y Odoo.sh (esta rama)
 
 ## 🚀 Instalación
 
 ### Requisitos previos
-- Odoo 18.0 o superior  
+- Odoo 20.0  
 - Módulo `maintenance` instalado  
 - Módulo `website` instalado  
 - Módulo `hr` instalado
