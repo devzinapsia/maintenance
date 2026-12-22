@@ -2,6 +2,8 @@
 Ficha extendida de equipos
 ==========================
 
+This version of the module targets Odoo 20.0.
+
 Adds a generic, industry-agnostic profile to maintenance equipment. The
 module only adds structure; each customer configures its own catalogs
 and equipment attributes afterwards.

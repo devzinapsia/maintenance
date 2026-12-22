@@ -276,6 +276,74 @@ class TestMaintenanceEquipmentProfile(TransactionCase):
         self.assertIn(shared, visible)
         self.assertNotIn(other, visible)
 
+    def test_access_matrix(self):
+        """Operations allowed to each kind of user on every model."""
+        users = {
+            "portal": new_test_user(self.env, login="maint_portal", groups="base.group_portal"),
+            "user": new_test_user(self.env, login="maint_plain", groups="base.group_user"),
+            "manager": new_test_user(
+                self.env,
+                login="maint_boss",
+                groups="base.group_user,maintenance.group_equipment_manager",
+            ),
+        }
+        everything = {"read", "write", "create", "unlink"}
+        catalog = {"portal": set(), "user": {"read"}, "manager": everything}
+        expected = {
+            "maintenance.equipment.location": catalog,
+            "maintenance.equipment.criticality": catalog,
+            "maintenance.equipment.state": catalog,
+            "maintenance.category.copy.properties": {
+                "portal": set(),
+                "user": set(),
+                "manager": everything,
+            },
+        }
+        for model, by_user in expected.items():
+            for kind, operations in by_user.items():
+                with self.subTest(model=model, user=kind):
+                    records = self.env[model].with_user(users[kind])
+                    allowed = {op for op in everything if records.has_access(op)}
+                    self.assertEqual(allowed, operations)
+
+    def test_location_multi_company_rule_applies_to_managers(self):
+        manager = new_test_user(
+            self.env,
+            login="maint_manager_c1",
+            groups="base.group_user,maintenance.group_equipment_manager",
+            company_id=self.company.id,
+            company_ids=[self.company.id],
+        )
+        own = self.Location.create({"name": "Own", "company_id": self.company.id})
+        shared = self.Location.create({"name": "Shared", "company_id": False})
+        other = self.Location.create({"name": "Other", "company_id": self.company_2.id})
+        locations = (own | shared | other).with_user(manager)
+        for operation in ("read", "write", "unlink"):
+            with self.subTest(operation=operation):
+                self.assertEqual(locations._filtered_access(operation), (own | shared))
+        with self.assertRaises(AccessError):
+            self.Location.with_user(manager).create(
+                {"name": "Nope", "company_id": self.company_2.id}
+            )
+
+    def test_views_load(self):
+        for model, xmlid, view_type in (
+            ("maintenance.equipment", "maintenance.hr_equipment_view_form", "form"),
+            ("maintenance.equipment", "maintenance.hr_equipment_view_tree", "list"),
+            ("maintenance.equipment", "maintenance.hr_equipment_view_search", "search"),
+            ("maintenance.equipment.location", False, "form"),
+            ("maintenance.equipment.location", False, "list"),
+            ("maintenance.equipment.location", False, "search"),
+            ("maintenance.equipment.criticality", False, "list"),
+            ("maintenance.equipment.state", False, "list"),
+            ("maintenance.category.copy.properties", False, "form"),
+        ):
+            with self.subTest(model=model, view_type=view_type):
+                view_id = self.env.ref(xmlid).id if xmlid else False
+                arch = self.env[model].get_view(view_id, view_type)["arch"]
+                if xmlid:
+                    self.assertIn('name="equipment_code"', arch)
+
     def test_internal_responsible_without_company(self):
         employee = self.env["hr.employee"].create({"name": "Technician"})
         equipment = self._equipment(

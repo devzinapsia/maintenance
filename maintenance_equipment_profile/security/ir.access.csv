@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_maintenance_equipment_location_user,maintenance.equipment.location.user,maintenance.equipment.location,base.group_user,r,
+access_maintenance_equipment_location_manager,maintenance.equipment.location.manager,maintenance.equipment.location,maintenance.group_equipment_manager,crud,
+maintenance_equipment_location_company_rule,Maintenance equipment location: multi-company,maintenance.equipment.location,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_maintenance_equipment_criticality_user,maintenance.equipment.criticality.user,maintenance.equipment.criticality,base.group_user,r,
+access_maintenance_equipment_criticality_manager,maintenance.equipment.criticality.manager,maintenance.equipment.criticality,maintenance.group_equipment_manager,crud,
+access_maintenance_equipment_state_user,maintenance.equipment.state.user,maintenance.equipment.state,base.group_user,r,
+access_maintenance_equipment_state_manager,maintenance.equipment.state.manager,maintenance.equipment.state,maintenance.group_equipment_manager,crud,
+access_maintenance_category_copy_properties_manager,maintenance.category.copy.properties.manager,maintenance.category.copy.properties,maintenance.group_equipment_manager,crud,

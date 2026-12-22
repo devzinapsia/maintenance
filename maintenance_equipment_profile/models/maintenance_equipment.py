@@ -3,7 +3,7 @@ from odoo import api, fields, models
 
 class MaintenanceEquipment(models.Model):
     _inherit = "maintenance.equipment"
-    _rec_names_search = ["name", "equipment_code", "serial_no"]
+    _rec_names_search = ("name", "equipment_code", "serial_no")
 
     # Unique per company only when a code is set. COALESCE makes equipment
     # without company ("visible to all") share one namespace, since NULL
